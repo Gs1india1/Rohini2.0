@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>ROHINI 2.0 — Complete Project Plan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #1e293b;
+      background: #f0f4f8
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        font-size: 9.5px
+      }
+
+      .no-print {
+        display: none
+      }
+
+      .pb {
+        page-break-before: always
+      }
+
+      @page {
+        size: A3 landscape;
+        margin: 10mm
+      }
+    }
+
+    .wrap {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 16px
+    }
+
+    /* Cover */
+    .cover {
+      background: linear-gradient(135deg, #1e3a5f, #1d4ed8);
+      color: #fff;
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start
+    }
+
+    .cover h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 3px
+    }
+
+    .cover h2 {
+      font-size: 12px;
+      font-weight: 400;
+      opacity: .8;
+      margin-bottom: 14px
+    }
+
+    .cm {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap
+    }
+
+    .cm-i label {
+      font-size: 8.5px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      opacity: .6;
+      display: block;
+      margin-bottom: 2px
+    }
+
+    .cm-i span {
+      font-size: 11px;
+      font-weight: 600
+    }
+
+    .conf {
+      background: #ef4444;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-top: 10px
+    }
+
+    /* Date picker */
+    .dp-bar {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .dp-bar label {
+      font-weight: 700;
+      font-size: 12px;
+      color: #1e3a5f
+    }
+
+    .dp-bar input[type=date] {
+      border: 2px solid #2563eb;
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #1e293b
+    }
+
+    .dp-bar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .dp-bar button:hover {
+      background: #1d4ed8
+    }
+
+    .dp-bar .hint {
+      font-size: 9px;
+      color: #94a3b8
+    }
+
+    /* Sections */
+    section {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 14px
+    }
+
+    .st {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a5f;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 6px;
+      margin-bottom: 14px
+    }
+
+    /* KPI */
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 14px
+    }
+
+    .kc {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center
+    }
+
+    .kc .v {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e3a5f
+    }
+
+    .kc .l {
+      font-size: 8px;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-top: 2px
+    }
+
+    /* Milestone cards */
+    .mc-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px
+    }
+
+    .mc {
+      border-radius: 7px;
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .mc.m1 {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe
+    }
+
+    .mc.m2 {
+      background: #fff7ed;
+      border: 1px solid #fed7aa
+    }
+
+    .mc.m3 {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0
+    }
+
+    .mc .stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%
+    }
+
+    .mc.m1 .stripe {
+      background: #2563eb
+    }
+
+    .mc.m2 .stripe {
+      background: #ea580c
+    }
+
+    .mc.m3 .stripe {
+      background: #16a34a
+    }
+
+    .mc .tag {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      margin-bottom: 5px
+    }
+
+    .mc.m1 .tag {
+      color: #1d4ed8
+    }
+
+    .mc.m2 .tag {
+      color: #c2410c
+    }
+
+    .mc.m3 .tag {
+      color: #15803d
+    }
+
+    .mc .ttl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px
+    }
+
+    .mc .scp {
+      font-size: 9px;
+      color: #64748b;
+      line-height: 1.5;
+      margin-bottom: 8px
+    }
+
+    .mc .bot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end
+    }
+
+    .mc .dt {
+      font-size: 9px;
+      color: #475569
+    }
+
+    .mc .pct {
+      font-size: 16px;
+      font-weight: 700
+    }
+
+    .mc.m1 .pct {
+      color: #1d4ed8
+    }
+
+    .mc.m2 .pct {
+      color: #c2410c
+    }
+
+    .mc.m3 .pct {
+      color: #15803d
+    }
+
+    .mc .sp {
+      font-size: 8px;
+      color: #94a3b8;
+      margin-top: 2px
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    th {
+      background: #1e3a5f;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 7px 8px;
+      text-align: left
+    }
+
+    td {
+      font-size: 9px;
+      color: #334155;
+      padding: 6px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc
+    }
+
+    tr:hover td {
+      background: #eff6ff
+    }
+
+    /* Gantt */
+    .gh {
+      font-size: 8px;
+      text-align: center;
+      padding: 5px 2px;
+      white-space: nowrap
+    }
+
+    .gh.m1h {
+      background: #1d4ed8
+    }
+
+    .gh.m2h {
+      background: #c2410c
+    }
+
+    .gh.m3h {
+      background: #15803d
+    }
+
+    .gc {
+      width: 48px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      height: 24px
+    }
+
+    .gc.m1 {
+      background: #3b82f6
+    }
+
+    .gc.m2 {
+      background: #f97316
+    }
+
+    .gc.m3 {
+      background: #22c55e
+    }
+
+    .gc.ca {
+      background: #8b5cf6
+    }
+
+    .gc.gt {
+      background: #f59e0b
+    }
+
+    .gc.empty {
+      background: #f8fafc
+    }
+
+    .gc.iib {
+      background: #92400e
+    }
+
+    .glabel-iib {
+      background: #fef3c7;
+      border-left: 3px solid #d97706;
+    }
+
+    .gl {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 4px 8px;
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .glabel {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 4px 10px;
+      white-space: nowrap;
+      border-right: 2px solid #cbd5e1;
+      background: #f8fafc;
+      min-width: 220px
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-size: 8px;
+      font-weight: 600;
+      margin: 1px
+    }
+
+    .b-fe {
+      background: #ede9fe;
+      color: #6d28d9
+    }
+
+    .b-be {
+      background: #d1fae5;
+      color: #065f46
+    }
+
+    .b-qa {
+      background: #fef3c7;
+      color: #92400e
+    }
+
+    .b-pm {
+      background: #fce7f3;
+      color: #9d174d
+    }
+
+    .b-all {
+      background: #e0f2fe;
+      color: #075985
+    }
+
+    .sb {
+      display: inline-block;
+      border-radius: 10px;
+      padding: 2px 8px;
+      font-size: 8px;
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    .sb.ns {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1
+    }
+
+    .sb.ip {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe
+    }
+
+    .sb.done {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #bbf7d0
+    }
+
+    .sb.gate {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a
+    }
+
+    .sb.live {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #86efac
+    }
+
+    /* Priority */
+    .pb2 {
+      display: inline-block;
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-size: 8px;
+      font-weight: 700
+    }
+
+    .pb2.bl {
+      background: #fee2e2;
+      color: #991b1b
+    }
+
+    .pb2.hi {
+      background: #fef3c7;
+      color: #92400e
+    }
+
+    .pb2.md {
+      background: #eff6ff;
+      color: #1d4ed8
+    }
+
+    /* severity */
+    .sv {
+      display: inline-block;
+      border-radius: 3px;
+      padding: 1px 7px;
+      font-size: 8px;
+      font-weight: 700
+    }
+
+    .sv.cr {
+      background: #fee2e2;
+      color: #991b1b
+    }
+
+    .sv.hi {
+      background: #ffedd5;
+      color: #c2410c
+    }
+
+    .sv.md {
+      background: #fef3c7;
+      color: #92400e
+    }
+
+    /* module table */
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px
+    }
+
+    .mod-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden
+    }
+
+    .mod-head {
+      padding: 8px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .mh-pub {
+      background: #0f766e
+    }
+
+    .mh-reg {
+      background: #1d4ed8
+    }
+
+    .mh-hosp {
+      background: #7c3aed
+    }
+
+    .mh-tpa {
+      background: #c2410c
+    }
+
+    .mh-admin {
+      background: #1e3a5f
+    }
+
+    .mh-setup {
+      background: #374151
+    }
+
+    .mod-body {
+      padding: 10px 12px
+    }
+
+    .mod-body ul {
+      list-style: none;
+      padding: 0
+    }
+
+    .mod-body li {
+      font-size: 9px;
+      color: #334155;
+      padding: 3px 0;
+      border-bottom: 1px dotted #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px
+    }
+
+    .mod-body li:last-child {
+      border-bottom: none
+    }
+
+    .mod-body li::before {
+      content: "›";
+      color: #2563eb;
+      font-weight: 700;
+      flex-shrink: 0
+    }
+
+    .mod-note {
+      font-size: 8px;
+      color: #f59e0b;
+      margin-top: 4px
+    }
+
+    /* Payment */
+    .pay-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px
+    }
+
+    .pc {
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      overflow: hidden
+    }
+
+    .pc-h {
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .pc.m1 .pc-h {
+      background: #2563eb
+    }
+
+    .pc.m2 .pc-h {
+      background: #ea580c
+    }
+
+    .pc.m3 .pc-h {
+      background: #16a34a
+    }
+
+    .pc-b {
+      padding: 12px 14px
+    }
+
+    .pc-b p {
+      font-size: 9px;
+      color: #475569;
+      margin-bottom: 3px
+    }
+
+    .pc-b .amt {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b
+    }
+
+    .warn {
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 9px;
+      color: #92400e;
+      margin-top: 12px
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 8px;
+      color: #94a3b8;
+      padding: 12px;
+      margin-top: 8px
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- Controls -->
+    <div class="dp-bar no-print">
+      <label>📅 Sprint 1 Start Date:</label>
+      <input type="date" id="startDate" value="2026-06-01" onchange="renderAll()" />
+      <button onclick="renderAll()">Update Timeline</button>
+      <span class="hint">Change start date → all sprint dates and milestone dates update automatically. Print → Save as
+        PDF → A3 Landscape.</span>
+    </div>
+
+    <!-- Cover -->
+    <div class="cover">
+      <div>
+        <h1>ROHINI 2.0 — Complete Project Plan</h1>
+        <h2>Modules · Timeline · Dependencies · Risks · Delivery Schedule | GS1 India → IIB</h2>
+        <div class="cm">
+          <div class="cm-i"><label>Client</label><span>Insurance Information Bureau of India (IIB)</span></div>
+          <div class="cm-i"><label>Vendor</label><span>GS1 India</span></div>
+          <div class="cm-i"><label>SOW Date</label><span>18 March 2026</span></div>
+          <div class="cm-i"><label>Sprint 1 Start</label><span id="hdr-s1">—</span></div>
+          <div class="cm-i"><label>Target Go-Live</label><span id="hdr-live">—</span></div>
+          <div class="cm-i"><label>Duration</label><span>28 Weeks · 14 Sprints</span></div>
+          <div class="cm-i"><label>Infrastructure</label><span>IIB In-House Cloud (managed by IIB)</span></div>
+        </div>
+        <div class="conf">CONFIDENTIAL — PROJECT INTERNAL</div>
+      </div>
+      <div style="text-align:right;color:rgba(255,255,255,0.7);font-size:9px">
+        Version 1.0 · May 2026<br />Update after each sprint review
+      </div>
+    </div>
+
+    <!-- KPI -->
+    <div class="kpi">
+      <div class="kc">
+        <div class="v">28</div>
+        <div class="l">Total Weeks</div>
+      </div>
+      <div class="kc">
+        <div class="v">14</div>
+        <div class="l">Sprints</div>
+      </div>
+      <div class="kc">
+        <div class="v">3</div>
+        <div class="l">Milestones</div>
+      </div>
+      <div class="kc">
+        <div class="v">7</div>
+        <div class="l">Team Members</div>
+      </div>
+      <div class="kc">
+        <div class="v">5,187</div>
+        <div class="l">Effort Hours</div>
+      </div>
+      <div class="kc">
+        <div class="v">72+</div>
+        <div class="l">Screens</div>
+      </div>
+      <div class="kc">
+        <div class="v">40</div>
+        <div class="l">Dependencies</div>
+      </div>
+    </div>
+
+    <!-- Milestones -->
+    <div class="mc-row">
+      <div class="mc m1">
+        <div class="stripe"></div>
+        <div class="tag">Milestone 1</div>
+        <div class="ttl">Foundation, Public Portal &amp; Access Management</div>
+        <div class="scp">Project Setup (JIRA · Bitbucket · CI/CD · Servers) · Home Page · Login · RBAC · User Management
+          · Password Flows · Audit Logs · Notifications Base</div>
+        <div class="bot">
+          <div>
+            <div class="dt">Target: <span class="m1-end">—</span></div>
+            <div class="sp">Sprints 1–4 · Weeks 1–8</div>
+          </div>
+        </div>
+      </div>
+      <div class="mc m2">
+        <div class="stripe"></div>
+        <div class="tag">Milestone 2</div>
+        <div class="ttl">Registration Wizard, Renewal, CR &amp; TPA Portal</div>
+        <div class="scp">10-Step Registration (280+ fields) · DPDPA Consent · Hospital Profile · CR Flow · Renewal Flow
+          · TPA Verification Portal · Post-Approval Payment Flow · Notifications Full</div>
+        <div class="bot">
+          <div>
+            <div class="dt">Target: <span class="m2-end">—</span></div>
+            <div class="sp">Sprints 5–10 · Weeks 9–20</div>
+          </div>
+        </div>
+      </div>
+      <div class="mc m3">
+        <div class="stripe"></div>
+        <div class="tag">Milestone 3</div>
+        <div class="ttl">Admin Controls, UAT &amp; Production Go-Live</div>
+        <div class="scp">Admin Portal (full) · Blacklisting Workflow · Subscribers · Master Management · MIS Reports ·
+          Performance Testing · VAPT · UAT Sign-off · Full Documentation · KT · Go-Live</div>
+        <div class="bot">
+          <div>
+            <div class="dt">Target: <span class="m3-end">—</span></div>
+            <div class="sp">Sprints 11–14 · Weeks 21–28</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module Inventory -->
+    <section>
+      <div class="st">Complete Module Inventory</div>
+      <div class="mod-grid">
+        <div class="mod-card">
+          <div class="mod-head mh-pub">Public Pages (6 screens)</div>
+          <div class="mod-body">
+            <ul>
+              <li>Home Page (News Ticker · Power BI KPIs · India Map · Hero · Stats)</li>
+              <li>Registration Guide</li>
+              <li>FAQ</li>
+              <li>Contact</li>
+              <li>Login (single URL — all roles; role routing server-side)</li>
+              <li>Forgot Password / Reset Password (OTP-based, self-service)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-head mh-reg">Registration Wizard (10 Steps)</div>
+          <div class="mod-body">
+            <ul>
+              <li>Step 1: Hospital Search / Duplicate Check (5-field fuzzy match, 85%/30% scoring)</li>
+              <li>Step 2: User Creation (geo-tag address, state/district/pincode)</li>
+              <li>Step 3: OTP Verification (6-digit email OTP, resend, change email)</li>
+              <li>Step 4: Awaiting Credentials (ROHINI ID + temp password via email)</li>
+              <li>Step 5: Login + Method Selection modal (Manual / CSV / JSON)</li>
+              <li>Step 6: Registration Form — 8 Sections (280+ fields; Payment excluded)</li>
+              <li>Step 7: TPA / Insurer Selection (drag-drop; max 2+2; Skip option)</li>
+              <li>Step 8: Documents Upload (4 required + 4 optional; antivirus scan)</li>
+              <li>Step 9: Terms &amp; Conditions + DPDPA Consent (confirm inline vs full screen)</li>
+              <li>Step 10: Success Page (status + 5-step timeline; 90-day completion window)</li>
+            </ul>
+            <div class="mod-note">⚠ Payment Details removed from Step 6. Payment collected post-approval via link.
+              Confirm with IIB.</div>
+          </div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-head mh-hosp">Hospital Portal (8 modules)</div>
+          <div class="mod-body">
+            <ul>
+              <li>Dashboard</li>
+              <li>Profile — 10 sub-tabs (always edit mode; Save = CR submission)
+                <ul style="margin-left:10px;margin-top:3px">
+                  <li style="font-size:8px;border:none;padding:1px 0">Basic Info · Infrastructure · In-Patient ·
+                    Medical/Surgical · Clinical Support · Non-Clinical · Quality · Statutory · Feedback · Other Services
+                  </li>
+                </ul>
+              </li>
+              <li>Change Request Status View (Pending / Approved / Rejected + field diff)</li>
+              <li>Renewal Flow: R1 Entry Modal · R2 Method Selection · R3 Form (?mode=renewal)</li>
+              <li>Post-Approval Payment Flow (Initiation · Gateway · Success · Failure/Retry)</li>
+              <li>Doctors (list + Excel bulk upload)</li>
+              <li>Notifications</li>
+              <li>Change Password</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-head mh-tpa">TPA / Insurer Portal (6 screens)</div>
+          <div class="mod-body">
+            <ul>
+              <li>Dashboard</li>
+              <li>Profile</li>
+              <li>Pending Registration List (filters: status, date, hospital name)</li>
+              <li>Registration Review Detail (field verification · document review · approve/reject)</li>
+              <li>Notifications</li>
+              <li>Change Password</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-head mh-admin">Admin Panel / IIB (14 modules)</div>
+          <div class="mod-body">
+            <ul>
+              <li>Dashboard (KPIs: registrations, pending, revenue, renewal)</li>
+              <li>New Registration Requests — List + Review Detail</li>
+              <li>Hospital Data Change Request — List + Approval Detail</li>
+              <li>Blacklisting Workflow (Proposal · Dual Approval · Audit Trail)</li>
+              <li>Subscribers Management (Insurer + TPA · 2-level org hierarchy)</li>
+              <li>Filter Hospital — By Status (advanced search)</li>
+              <li>Payment Status (post-approval payment tracking)</li>
+              <li>Import GLN (bulk upload + validation)</li>
+              <li>MIS Reports (embedded — IIB provides API/embed code)</li>
+              <li>Master Management (Insurance mapping · TPA mapping · Mailer Templates)</li>
+              <li>Bulk Mailer ⚠ Pending IIB clarification on use case</li>
+              <li>Change Password</li>
+            </ul>
+            <div class="mod-note">✓ Excluded (confirmed): Generate Hospital Token · Reset Password &amp; Unblock ·
+              Invoice Raised &amp; Payment Record · Email Domain Blocked · Pending Registration (merged to Filter
+              Hospital) · Insurer/TPA Administrators (merged to Subscribers) · Event Mailer Customization</div>
+          </div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-head mh-setup">Setup &amp; Infrastructure</div>
+          <div class="mod-body">
+            <ul>
+              <li>JIRA project setup (workflows, epics, labels, sprint structure)</li>
+              <li>Bitbucket repository setup (branching strategy, PR templates, access)</li>
+              <li>CI/CD pipeline (lint · type-check · unit tests · SAST · build · deploy)</li>
+              <li>DEV environment (Docker Compose: PostgreSQL 18 · Redis 7 · MinIO)</li>
+              <li>QA environment server setup</li>
+              <li>Staging environment server setup</li>
+              <li>SAST tool configuration (SonarCloud)</li>
+              <li>Container registry setup</li>
+              <li>Secrets Manager integration</li>
+              <li>Google Analytics 4 integration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div
+        style="margin-top:10px;padding:8px 12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:5px;font-size:9px;color:#15803d">
+        <b>User Roles:</b> Super Admin · IIB Authority (blacklist dual-approval) · Admin (IIB) · Hospital User · TPA /
+        Insurer User
+      </div>
+    </section>
+
+
+    <!-- Gantt -->
+    <section class="pb">
+      <div class="st">Visual Gantt Chart</div>
+      <div style="overflow-x:auto">
+        <table id="gantt-table"></table>
+      </div>
+      <div style="display:flex;gap:14px;margin-top:10px;flex-wrap:wrap;font-size:9px;color:#64748b">
+        <span><span
+            style="display:inline-block;width:12px;height:12px;background:#3b82f6;border-radius:2px;vertical-align:middle"></span>
+          M1</span>
+        <span><span
+            style="display:inline-block;width:12px;height:12px;background:#f97316;border-radius:2px;vertical-align:middle"></span>
+          M2</span>
+        <span><span
+            style="display:inline-block;width:12px;height:12px;background:#22c55e;border-radius:2px;vertical-align:middle"></span>
+          M3</span>
+        <span><span
+            style="display:inline-block;width:12px;height:12px;background:#8b5cf6;border-radius:2px;vertical-align:middle"></span>
+          Cross-cutting</span>
+        <span><span
+            style="display:inline-block;width:12px;height:12px;background:#f59e0b;border-radius:2px;vertical-align:middle"></span>
+          Milestone Gate</span>
+        <span><span
+            style="display:inline-block;width:12px;height:12px;background:#92400e;border-radius:2px;vertical-align:middle"></span>
+          IIB Dependency</span>
+      </div>
+    </section>
+
+    <!-- Sprint Detail -->
+    <section class="pb">
+      <div class="st">Sprint-by-Sprint Delivery Plan</div>
+      <table id="sprint-table">
+        <thead>
+          <tr>
+            <th style="width:55px">Sprint</th>
+            <th style="width:110px">Dates</th>
+            <th>Key Deliverables</th>
+            <th style="width:130px">Team</th>
+            <th style="width:130px">Quality Gate</th>
+            <th style="width:80px">Status</th>
+          </tr>
+        </thead>
+        <tbody id="sprint-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- Module Scope Clarification -->
+    <section>
+      <div class="st">Module Scope Clarification &amp; Recommendations</div>
+      <p style="font-size:9px;color:#64748b;margin-bottom:14px">The following modules appear in the Figma design
+        prototype. Based on our analysis of V2 system design and business processes, we have reviewed each and provided
+        a recommendation. IIB confirmation is required before Sprint 1 scope is finalised.</p>
+
+      <!-- Section A: Exclude -->
+      <div style="margin-bottom:16px">
+        <div
+          style="background:#fee2e2;border-left:4px solid #dc2626;padding:7px 12px;border-radius:0 5px 5px 0;font-size:10px;font-weight:700;color:#991b1b;margin-bottom:8px">
+          SECTION A — Modules Recommended for Exclusion
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:180px">Module</th>
+              <th>Reason for Exclusion</th>
+              <th style="width:110px">Recommendation</th>
+              <th style="width:120px">IIB Confirmation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700">Generate Hospital Token</td>
+              <td>This was a V1 legacy flow. In V2, hospitals create their own user account directly during registration
+                (Step 2 — User Creation). The system auto-assigns a GLN-based ROHINI ID upon successful registration.
+                Manual token generation by Admin is no longer required.</td>
+              <td><span
+                  style="background:#fee2e2;color:#991b1b;border-radius:3px;padding:2px 8px;font-size:8px;font-weight:700">Exclude</span>
+              </td>
+              <td><span style="font-size:9px">☐ Agree &nbsp; ☐ Disagree</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">Reset Password &amp; Unblock</td>
+              <td>Hospitals have full self-service capability in V2. Forgot Password via OTP allows hospitals to reset
+                their password and unlock a blocked account independently — without Admin intervention. Admin
+                involvement creates operational bottleneck and is unnecessary.</td>
+              <td><span
+                  style="background:#fee2e2;color:#991b1b;border-radius:3px;padding:2px 8px;font-size:8px;font-weight:700">Exclude</span>
+              </td>
+              <td><span style="font-size:9px">☐ Agree &nbsp; ☐ Disagree</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">Invoice Raised &amp; Payment Record</td>
+              <td>This relates to the GLN fee between IIB and GS1 India — a commercial arrangement between the two
+                organisations managed outside the ROHINI portal. Hospital registration payment tracking is already
+                covered by the Payment Status module which is retained in scope.</td>
+              <td><span
+                  style="background:#fee2e2;color:#991b1b;border-radius:3px;padding:2px 8px;font-size:8px;font-weight:700">Exclude</span>
+              </td>
+              <td><span style="font-size:9px">☐ Agree &nbsp; ☐ Disagree</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">Email Domain Blocked</td>
+              <td>Email domain blocking is a backend and server-level configuration — handled at the mail server, WAF,
+                or infrastructure layer. Building an Admin UI for this adds unnecessary complexity to the application
+                without functional benefit, as enforcement still happens at the infrastructure level.</td>
+              <td><span
+                  style="background:#fee2e2;color:#991b1b;border-radius:3px;padding:2px 8px;font-size:8px;font-weight:700">Exclude</span>
+              </td>
+              <td><span style="font-size:9px">☐ Agree &nbsp; ☐ Disagree</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section B: Merge -->
+      <div style="margin-bottom:16px">
+        <div
+          style="background:#fef3c7;border-left:4px solid #d97706;padding:7px 12px;border-radius:0 5px 5px 0;font-size:10px;font-weight:700;color:#92400e;margin-bottom:8px">
+          SECTION B — Modules Recommended for Merging (Redundant)
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:180px">Module</th>
+              <th>Reason for Merging</th>
+              <th style="width:130px">Merge Into</th>
+              <th style="width:120px">IIB Confirmation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700">Pending Registration<br /><span
+                  style="font-size:8px;color:#94a3b8;font-weight:400">(standalone screen)</span></td>
+              <td>A dedicated Pending Registration screen is redundant. The existing Filter Hospital — By Status module
+                already provides this capability — Admin can filter hospitals by status "Pending" to view all pending
+                registrations. Maintaining two separate entry points for the same data creates user confusion and
+                increases maintenance.</td>
+              <td><span
+                  style="background:#fef3c7;color:#92400e;border-radius:3px;padding:2px 8px;font-size:8px;font-weight:700">→
+                  Filter Hospital</span></td>
+              <td><span style="font-size:9px">☐ Agree &nbsp; ☐ Disagree</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">Insurer Administrators &amp; TPA Company Administrators<br /><span
+                  style="font-size:8px;color:#94a3b8;font-weight:400">(two separate modules)</span></td>
+              <td>Both modules are fully covered by Subscribers Management, which handles Insurer and TPA organisations
+                in a unified 2-level hierarchy (Organisation → Users). Having three separate modules for the same data
+                creates duplication and an inconsistent admin experience.</td>
+              <td><span
+                  style="background:#fef3c7;color:#92400e;border-radius:3px;padding:2px 8px;font-size:8px;font-weight:700">→
+                  Subscribers Mgmt</span></td>
+              <td><span style="font-size:9px">☐ Agree &nbsp; ☐ Disagree</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section C: Clarification Needed -->
+      <div>
+        <div
+          style="background:#eff6ff;border-left:4px solid #2563eb;padding:7px 12px;border-radius:0 5px 5px 0;font-size:10px;font-weight:700;color:#1d4ed8;margin-bottom:8px">
+          SECTION C — Modules Requiring IIB Clarification Before Build
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:180px">Module</th>
+              <th>Our Concern</th>
+              <th style="width:180px">Questions for IIB</th>
+              <th style="width:120px">IIB Response</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700">Bulk Mailer</td>
+              <td>The module is in Figma but the use case and process flow are not defined. The design and effort differ
+                significantly depending on recipient type and approval workflow.</td>
+              <td style="font-size:8.5px">Who are the recipients? (all hospitals / filtered by state or TPA?) · What is
+                the trigger? · Who composes and approves the message? · Expected volume?</td>
+              <td><span style="font-size:9px">⬜ Awaiting response</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">Event Mailer Customization</td>
+              <td>All system emails in ROHINI 2.0 are personalised — they contain hospital-specific data (ROHINI ID,
+                name, TPA, status, payment amount). A generic template editor would require Admin to manage complex
+                placeholder syntax, which is technically error-prone and not suitable for non-technical users.</td>
+              <td style="font-size:8.5px">Is full template customization required? Or is a simplified approach
+                acceptable — fixed system templates with admin control over sender name, reply-to, and footer only?</td>
+              <td><span style="font-size:9px">⬜ Awaiting response</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">Step 7 Empanelment Option A — "Not Currently Empaneled with Any TPA/Insurer"
+              </td>
+              <td>
+                When a hospital selects <em>"New to ROHINI — Not Currently Empaneled"</em> in Step 7, the hospital has
+                <strong>no existing relationship with any TPA or Insurer</strong>. In this scenario, no TPA/Insurer is
+                selected and no TPA/Insurer verification step is applicable.<br><br>
+                <strong>Proposed Approval Flow:</strong> Hospital submits registration → Documents reviewed by system →
+                Application routed directly to <strong>IIB Admin</strong> for review → IIB Admin approves based on
+                submitted profile and documents → Hospital receives <strong>State-level empanelment</strong> (not linked
+                to any specific TPA/Insurer) → GLN (ROHINI ID) assigned → Payment link sent → Hospital can later
+                associate with TPAs/Insurers via a Change Request.<br><br>
+                IIB confirmation is required on this flow before it can be built. Key unknowns are: whether Admin
+                approval is sufficient without any TPA involvement, what criteria Admin uses to approve a hospital with
+                no TPA affiliation, and whether state-level empanelment is automatic on Admin approval or a separate
+                step.
+              </td>
+              <td style="font-size:8.5px">
+                Is IIB Admin the sole approver for hospitals with no TPA/Insurer affiliation? · Does the system
+                auto-assign state-level empanelment on Admin approval, or does Admin manually set the empanelment scope?
+                · What criteria does IIB Admin use to approve — document completeness only, or a separate assessment? ·
+                Can the hospital associate with TPAs/Insurers after initial approval via a Change Request, and if so,
+                does a fresh TPA/Insurer verification cycle begin? · Does the system auto-send the approval notification
+                and payment link on Admin approval, or does Admin trigger them manually?
+              </td>
+              <td><span style="font-size:9px">⬜ Awaiting response</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">Step 7 Empanelment Option B — "Already Empaneled with TPAs/Insurers" — Excel
+                Upload &amp; Approval Rating</td>
+              <td>
+                When a hospital selects <em>"Already Empaneled with TPAs/Insurers"</em> in Step 7, they select their
+                existing TPA(s)/Insurer(s) (max 2 TPAs + max 2 Insurers). IIB has confirmed this is an
+                <strong>Excel-based verification process</strong> — the selected TPA(s)/Insurer(s) upload an Excel file
+                to confirm or assess the hospital's empanelment. Three design decisions are unresolved:<br><br>
+                <strong>(1) Excel Template Structure:</strong> IIB must define and share the standard Excel template
+                that all TPAs/Insurers will use for empanelment verification. Without a standard template, each party
+                will submit in a different format, making system parsing, Admin review, and audit trails
+                inconsistent.<br><br>
+                <strong>(2) Approval Score Display:</strong> When a hospital is verified by multiple TPAs and/or
+                Insurers, IIB Admin will see multiple verification results. It is unclear how the score should be
+                presented — whether as a single consolidated score averaged across all TPA(s)/Insurer(s), or as
+                individual separate scores per TPA and per Insurer so Admin can review each independently.<br><br>
+                <strong>(3) Sequence and Final Authority (Confirmed):</strong> After TPA(s)/Insurer(s) upload their
+                Excel verification, <strong>IIB Admin must additionally review and confirm</strong> before the
+                registration is considered complete. TPA/Insurer confirmation alone is not sufficient. IIB Admin has
+                final approval authority.
+              </td>
+              <td style="font-size:8.5px">
+                <strong>Excel Template:</strong> Please share the Excel template that TPA(s)/Insurer(s) will use to
+                submit their empanelment verification, along with a walkthrough of how the verification process works
+                end-to-end. · Should TPAs and Insurers use the same template or separate formats? · Which
+                columns/sections are mandatory vs optional? · Who publishes and version-controls the template — IIB
+                centrally, or each TPA independently?<br><br>
+                <strong>Approval Score Display:</strong> When multiple TPAs/Insurers submit their verification, should
+                IIB Admin see a single consolidated score (averaged across all submissions) or separate individual
+                scores per TPA and per Insurer? · Should the score be visible to the hospital or only to IIB
+                Admin?<br><br>
+                <strong>Sequence &amp; Authority:</strong> If one TPA approves and another rejects the same hospital,
+                who makes the casting decision — IIB Admin? · Can IIB Admin override a TPA/Insurer rejection, and if so,
+                must Admin log a mandatory reason? · How many days does a TPA/Insurer have to upload their Excel after
+                the hospital submits registration? · Must all selected TPAs/Insurers upload their Excel before IIB Admin
+                can act, or can Admin proceed once any one has submitted? · Who sends the final approval or rejection
+                notification to the hospital — system auto-notification on Admin action, or Admin sends it
+                manually?<br><br>
+                <strong>Conditional Approval:</strong> Who tracks fulfilment of conditions set by TPA — TPA, Admin, or
+                system? · Is a provisional GLN issued during the conditional period?<br><br>
+                <strong>Payment Trigger:</strong> What event sends the payment link — TPA/Insurer Excel confirmation,
+                IIB Admin final approval, or both?
+              </td>
+              <td><span style="font-size:9px">⬜ Awaiting response</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Dependencies -->
+    <section class="pb">
+      <div class="st">IIB Dependency Tracker — 40 Items</div>
+      <div
+        style="background:#fff7ed;border-left:4px solid #ea580c;border-radius:0 6px 6px 0;padding:10px 14px;margin-bottom:14px;font-size:9px;color:#431407;line-height:1.7">
+        <strong style="font-size:10px;display:block;margin-bottom:4px">&#9888; Dependency Delay Impact Notice</strong>
+        Each item below is required by GS1 India on or before the sprint indicated in the <em>Needed By</em> column. A
+        delay in providing any dependency will have a direct and proportional impact on the project timeline and
+        associated sprint deliverables.<br><br>
+        <strong>Blocker:</strong> If not received before Sprint 1, development cannot begin. Any delay will push the
+        project start date and all downstream milestones by an equivalent number of working days.<br>
+        <strong>High Priority:</strong> Delays beyond the indicated sprint will result in that feature being deferred to
+        a later sprint. If a High dependency is delayed by more than one sprint, it constitutes a scope risk and may
+        require a formal Change Request to revise the delivery schedule.<br>
+        <strong>Medium Priority:</strong> Delays will be accommodated where possible by re-sequencing work within the
+        sprint; however, delays beyond two sprints will impact the M2 or M3 milestone gate.<br><br>
+        GS1 India will formally notify IIB in writing within 2 business days of identifying a dependency that has not
+        been received on time. Continued delay beyond 5 business days after written notification will be recorded as a
+        IIB-side delay and will not be counted against GS1 India's delivery obligations under the SOW.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:60px">ID</th>
+            <th style="width:70px">Priority</th>
+            <th>Item Required from IIB</th>
+            <th style="width:80px">Needed By</th>
+            <th style="width:80px">Status</th>
+          </tr>
+        </thead>
+        <tbody id="dep-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- Risk Register -->
+    <section class="pb">
+      <div class="st">Risk Register</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th>
+            <th style="width:75px">Severity</th>
+            <th style="width:180px">Risk</th>
+            <th>Impact</th>
+            <th>Mitigation</th>
+            <th style="width:65px">Owner</th>
+          </tr>
+        </thead>
+        <tbody id="risk-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- Payment -->
+    <section>
+      <div class="st">Milestone Delivery Gates &amp; Invoice Triggers</div>
+      <div class="pay-row">
+        <div class="pc m1">
+          <div class="pc-h">Milestone 1 — Delivery Gate</div>
+          <div class="pc-b">
+            <p>Target Delivery Date</p>
+            <div class="amt m1-end2">—</div>
+            <p style="margin-top:8px">✓ IIB M1 sign-off received</p>
+            <p>✓ Zero P1 / P2 open defects</p>
+            <p>✓ SAST pass (zero Critical/High)</p>
+            <p>✓ Responsive QA pass (mobile + tablet)</p>
+            <p style="margin-top:6px;font-size:8px;color:#94a3b8">Includes: Public Portal · Login · RBAC · User
+              Management · Audit Logs</p>
+          </div>
+        </div>
+        <div class="pc m2">
+          <div class="pc-h">Milestone 2 — Delivery Gate</div>
+          <div class="pc-b">
+            <p>Target Delivery Date</p>
+            <div class="amt m2-end2">—</div>
+            <p style="margin-top:8px">✓ IIB M2 sign-off received</p>
+            <p>✓ Zero P1 / P2 open defects</p>
+            <p>✓ SAST + DAST pass</p>
+            <p>✓ Registration wizard E2E tested</p>
+            <p>✓ DPDPA consent audit passed</p>
+            <p style="margin-top:6px;font-size:8px;color:#94a3b8">Includes: Registration · Profile · Renewal · CR · TPA
+              · Payment</p>
+          </div>
+        </div>
+        <div class="pc m3">
+          <div class="pc-h">Milestone 3 — Delivery Gate &amp; Go-Live</div>
+          <div class="pc-b">
+            <p>Target Delivery Date</p>
+            <div class="amt m3-end2">—</div>
+            <p style="margin-top:8px">✓ IIB UAT sign-off (only IIB can approve)</p>
+            <p>✓ VAPT: zero Critical (≥9.0) / High (7.0–8.9)</p>
+            <p>✓ TestRail ≥ 95% pass rate</p>
+            <p>✓ Full documentation delivered</p>
+            <p>✓ Production go-live confirmed</p>
+            <p style="margin-top:6px;font-size:8px;color:#94a3b8">Includes: Admin · Blacklisting · KT · SBOM · IaC · All
+              Docs</p>
+          </div>
+        </div>
+      </div>
+      <div class="warn" style="margin-top:12px">
+        <b>3-Month Warranty:</b> Post go-live, full support at no extra cost through March 2027.
+      </div>
+    </section>
+
+    <div class="footer">ROHINI Hospital Registry 2.0 — Complete Project Plan v1.0 &nbsp;|&nbsp; GS1 India → IIB
+      &nbsp;|&nbsp; CONFIDENTIAL &nbsp;|&nbsp; Update after each sprint review before distributing</div>
+
+  </div>
+
+  <script>
+    const fmt = d => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const addDays = (d, n) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
+
+    function sprintDates(start, n) {
+      const s = addDays(start, (n - 1) * 14);
+      const e = addDays(s, 13);
+      return { s, e, label: fmt(s) + ' – ' + fmt(e) };
+    }
+
+    const SPRINTS = [
+      {
+        num: 1, phase: 'm1', title: 'Project Setup & Foundation',
+        deliverables: ['JIRA project setup — workflows, epics, story templates, team access', 'Bitbucket repository setup — branching strategy (GitFlow), PR templates, access for all team members', 'CI/CD pipeline skeleton — lint, TypeScript check, unit tests, 100% coverage gate, SAST, Docker build', 'DEV environment server setup on IIB in-house cloud (Docker Compose: PostgreSQL 18 · Redis 7 · MinIO · .NET API · Next.js)', 'SAST tool configuration — SonarCloud quality gate wired to CI pipeline', 'PostgreSQL 18 schema design — all core tables (hospitals, users, roles, auth, audit_logs, notifications)', 'EF Core migrations for core schema', 'Auth service — JWT (15-min, RS256), refresh token rotation (HttpOnly cookie), OTP (Redis TTL), 5 RBAC roles', 'Security headers middleware — CSP, HSTS, X-Frame-Options, CSRF tokens, SameSite cookies'],
+        team: 'Tech Lead · Sr. Backend · Backend Dev · PM', quality: 'SAST #1 · 100% unit coverage on auth service · Docker Compose verified all devs', gate: null
+      },
+      {
+        num: 2, phase: 'm1', title: 'Public Portal & Login',
+        deliverables: ['Home page — News Ticker (CMS), Hero Carousel, Power BI KPI embed (stub with mock data), India Map embed (stub), Stats section', 'Registration Guide page (content from IIB)', 'FAQ page (content from IIB)', 'Contact page (content from IIB)', 'Login page — single URL for all 3 roles; server-side role determination; role-based redirect', 'Forgot Password / Reset Password — backend (OTP email flow, Redis TTL, token hash)', 'Forgot Password screens — all states (entry, OTP sent, OTP verify, new password, success)', 'Dashboard shells — Hospital, TPA, Admin (role-gated routing, Next.js middleware auth guard)', 'Email gateway integration base — OTP delivery, bounce handling', 'QA environment server setup'],
+        team: 'Sr. Frontend · Frontend Dev · Backend Dev · QA', quality: 'SAST #2 · DAST #1 · Responsive check (360px mobile + 768px tablet + 1280px desktop)', gate: null
+      },
+      {
+        num: 3, phase: 'm1', title: 'User Management & Password Flows',
+        deliverables: ['User Management module — Subscribers tab (Insurer organisations)', 'User Management module — TPA tab (TPA organisations)', '2-level org hierarchy (Organisation → Users) — add, edit, deactivate users per org', 'Change Password screen — all roles (Hospital, TPA, Admin)', 'Account lockout policy — configurable attempts threshold; unlock via Forgot Password self-service', 'Password policy enforcement — min length, complexity, history (prevent reuse of last 5)', 'SMS gateway integration base — OTP delivery via SMS in addition to email', 'Notification service — schema, CRUD API, role-scoping', 'Notification center UI skeleton (role-specific, type badges: Renewal, System, Downtime, Feature)'],
+        team: 'Sr. Frontend · Sr. Backend · Backend Dev · QA', quality: 'SAST #3 · DAST #2 · TestRail: User Management test cases authored', gate: null
+      },
+      {
+        num: 4, phase: 'm1', title: 'M1 Polish, Security Hardening & Delivery',
+        deliverables: ['Audit log service — SIEM JSON format (event_type, UTC timestamp, actor_id, role, IP, session_id, outcome) for all auth events', 'Notification center UI complete — read/unread, filter by type, pagination', 'News ticker CMS — Admin can add/edit/delete/reorder ticker items', 'Rate limiting — login endpoint (5 req/min), OTP endpoint (3 req/min), registration endpoint (10 req/min)', 'CSRF token implementation and validation', 'Cookie security — Secure, HttpOnly, SameSite=Strict, AES-encrypted payload, HMAC validation', 'Full responsive QA pass — smartphone + tablet + desktop', 'M1 demo preparation + UAT dry-run', 'M1 UAT with IIB · sign-off · invoice submission'],
+        team: 'All', quality: 'SAST #4 · DAST #3 · Zero P1/P2 · Full regression · M1 UAT IIB sign-off', gate: 'M1 — Delivery Gate'
+      },
+      {
+        num: 5, phase: 'm2', title: 'Registration Steps 1–4',
+        deliverables: ['Step 1: Hospital Search / Duplicate Check — 5-field fuzzy match algorithm, configurable scoring weights, 85%+ blocked / <30% safe / 30-85% advisory warning', 'Step 2: User Creation — hospital name pre-filled from Step 1, geo-tag address (map picker), email, mobile, state/district/pincode dropdowns', 'Step 2: Address geo-tagging — integration with map API, lat/long stored, address validation', 'Step 3: OTP Verification — 6-digit email OTP, 10-min TTL (Redis), resend with cooldown, change email option, brute-force protection (max 3 attempts)', 'Step 4: Awaiting Credentials screen — system sends GLN-based ROHINI ID + temporary password via email', 'ROHINI ID = GLN (Global Location Number) — ID assigned from IIB-managed GLN registry; no sequential generation needed', 'BOLA/IDOR protection — all registration resources validated against session user'],
+        team: 'Sr. Frontend · Sr. Backend · QA', quality: 'SAST #5 · DAST #4 · OTP rate-limit tests · BOLA tests · GLN assignment validation', gate: null
+      },
+      {
+        num: 6, phase: 'm2', title: 'Registration Form — Sections 1–3',
+        deliverables: ['Step 5: Method Selection modal — Manual entry / CSV auto-fill / JSON auto-fill', 'Step 6 Section 1: Infrastructure Details (12 fields) — Zod schema + validation', 'Step 6 Section 2: In-Patient Facilities (8 fields) — Zod schema + validation', 'Step 6 Section 3: Medical / Surgical Speciality (20+ fields) — Zod schema + validation', 'Auto-calculated ratio fields — source input fields → computed read-only output (Medical/Surgical tab)', 'Save-as-Draft — Redis for active session (real-time), PostgreSQL for 90-day persistence', 'CSV import — field mapping for Sections 1–3 (column → field mapping spec from IIB)', 'JSON auto-fill — parse and populate Sections 1–3', 'Accordion section UI — 8 sections, progress indicator, section-level validation feedback'],
+        team: 'Sr. Frontend ★ · Sr. Backend ★ · QA', quality: 'SAST #6 · DAST #5 · Form schema peer review gate · Zod schema unit tests Sections 1–3', gate: null
+      },
+      {
+        num: 7, phase: 'm2', title: 'Registration Form — Sections 4–6',
+        deliverables: ['Step 6 Section 4: Clinical Support Services (60+ fields) — Zod schema + full validation', 'Step 6 Section 5: Non-Clinical Support Services (25+ fields) — Zod schema + full validation', 'Step 6 Section 6: Data on Quality & Performance (40+ fields) — Zod schema + full validation', 'CSV/JSON auto-fill for Sections 4–6', 'Draft persistence for Sections 4–6 (incremental save on section exit)', 'Section-level validation — cannot proceed to next section with errors in current', 'Form state management — Zustand store for wizard state, persisted to draft API'],
+        team: 'Sr. Frontend ★ · Sr. Backend ★ · Backend Dev · QA', quality: 'SAST #7 · Form validation test matrix (all 280+ fields documented in TestRail)', gate: null
+      },
+      {
+        num: 8, phase: 'm2', title: 'Registration Form — Sections 7–8 + Documents',
+        deliverables: ['Step 6 Section 7: Statutory Compliance (15 fields) — Zod schema + validation', 'Step 6 Section 8: Feedback (8 fields) — Zod schema + validation', '⚠ Payment Details REMOVED from registration form — to be collected post-approval via payment link (confirm with IIB)', 'Step 7: TPA / Insurer drag-and-drop selection — max 2 TPAs + max 2 Insurers, Skip for Now option, state-level auto-empanelment for new hospitals', 'Step 8: Document Upload — 4 required (Registration Cert · Bio-Medical Waste · Pollution Control · PAN) + 4 optional (NABH · Lift Commission · AERB · Authority Letter)', 'Server-side MIME validation — reject files that don\'t match declared type', 'Antivirus scan — ClamAV integration, async scan, block submission if infected', 'File size limits per document category, file type whitelist (PDF/JPEG/PNG per category)', 'Document upload progress indicator, per-file status (Uploading / Scanning / Accepted / Rejected)'],
+        team: 'Sr. Frontend ★ · Sr. Backend ★ · Backend Dev · QA', quality: 'SAST #8 · DAST #6 · Document upload security tests · Antivirus scan integration tests', gate: null
+      },
+      {
+        num: 9, phase: 'm2', title: 'Submission, Hospital Profile & Renewal',
+        deliverables: ['Step 9: Terms & Conditions + DPDPA Consent — inline modal with scroll-to-bottom requirement (confirm inline vs full screen with IIB); consent record: timestamp, IP, session ID, user ID stored', 'Step 10: Registration Success Page — current status badge, 5-step progress timeline (Submit → TPA Validate → Doc Verify → Payment → ROHINI ID Issued), 90-day completion countdown', 'Hospital Profile — all 10 sub-tabs, always in edit mode (no separate edit toggle), Cancel + Save Changes buttons always visible', 'Save Changes on Profile = CR submission to Admin queue (not immediate save)', 'Hospital CR Status View — list of submitted CRs with status (Pending / Approved / Rejected), field-level diff showing old vs new values', 'Renewal Flow R1: Renewal Entry Modal — triggered from Home page for logged-in hospital', 'Renewal Flow R2: Method Selection Modal — Manual / CSV / JSON', 'Renewal Flow R3: Registration form in renewal mode (?mode=renewal) — certain fields locked, new fields added, consent re-captured', 'Bulk Doctor Upload — Excel template (Download Template → Fill → Upload), validation, error report download'],
+        team: 'Sr. Frontend · Sr. Backend · Frontend Dev · QA', quality: 'SAST #9 · DAST #7 · DPDPA consent audit · TestRail: full registration suite E2E', gate: null
+      },
+      {
+        num: 10, phase: 'm2', title: 'TPA Portal, CR Flow & Payment → M2 Gate',
+        deliverables: ['Hospital Change Request submission flow — profile edit → Submit → CR added to Admin > Hospital Data Change Request queue', 'TPA Portal: Pending Registration List — filters (status, date range, hospital name, state), pagination, bulk actions', 'TPA Portal: Registration Review Detail — all form sections viewable, document download/view, field-level verification, approve/reject with mandatory notes', 'TPA verification SLA tracking — alert if approaching SLA deadline', 'Post-approval Payment Flow: Initiation screen (amount, hospital details, payment instructions)', 'Post-approval Payment Flow: Gateway redirect (hosted payment page — PCI hosted model)', 'Post-approval Payment Flow: Payment Success screen (receipt number, next steps)', 'Post-approval Payment Flow: Payment Failure / Retry screen', 'Admin: Payment Status screen — track payment status per hospital (Pending / Paid / Failed / Refunded)', 'Email + SMS notification templates — all registration lifecycle events (registration received, TPA assigned, approved, rejected, payment link, GLN/ROHINI ID issued)', 'M2 demo preparation + UAT dry-run · M2 sign-off · invoice submission'],
+        team: 'All', quality: 'SAST #10 · DAST #8 · Zero P1/P2 · Full regression · M2 UAT IIB sign-off', gate: 'M2 — Delivery Gate'
+      },
+      {
+        num: 11, phase: 'm3', title: 'Admin Core Modules',
+        deliverables: ['Admin: New Registration Requests list — filters (status, state, district, TPA, date range, ROHINI ID search)', 'Admin: New Registration Review Detail — all hospital data sections, document view/download, approve or reject with notes, audit trail', 'Admin: Hospital Data Change Request list — filter by hospital, status, date', 'Admin: Hospital Data CR Approval Detail — side-by-side old vs new field diff, field-level approve/reject, overall decision', 'Admin: Filter Hospital — By Status (advanced search: name, ROHINI ID, state, district, pincode, status, TPA, empanelment type)', 'Admin: Payment Status — list all hospitals by payment status, resend payment link, mark exceptions', 'Admin: Import GLN — Excel/CSV bulk upload, field validation, duplicate detection, error report download', 'Admin: MIS Reports — embedded panels (IIB provides embed code/API per report; GS1 India embeds and displays)', 'Staging environment server setup (fully anonymised production-clone data)', 'VAPT engagement kickoff — vendor must begin by this sprint (6 weeks before go-live)'],
+        team: 'Sr. Frontend · Sr. Backend · Backend Dev · QA · PM', quality: 'SAST #11 · DAST #9 · VAPT scope document agreed and signed', gate: null
+      },
+      {
+        num: 12, phase: 'm3', title: 'Admin Controls & Blacklisting',
+        deliverables: ['Blacklisting: Proposal screen — Admin or TPA initiates, selects hospital, provides reason and supporting evidence', 'Blacklisting: Pending Approval queue — IIB Authority view of all pending blacklist proposals', 'Blacklisting: Dual-Approval Detail — IIB Authority reviews, approves or rejects, full audit trail, second approver required', 'On final blacklist approval: ROHINI ID suspended, hospital email notification sent, status updated across all views', 'Admin: Subscribers Management — full module (Insurer org + TPA org, 2-level hierarchy, add/edit/deactivate users)', 'Admin: Master Management — Insurance company mapping', 'Admin: Master Management — TPA company mapping', 'Admin: Master Management — Mailer templates (simplified: sender name, reply-to address, email footer, subject prefix)', 'Admin: Bulk Mailer — (build only if IIB confirms use case; pending clarification)', 'Admin: Dashboard — KPI cards (total registrations, pending, approved, renewal, revenue collected, state-wise breakdown)'],
+        team: 'Sr. Frontend · Sr. Backend · Backend Dev · QA', quality: 'SAST #12 · DAST #10 · Blacklisting state machine tests · VAPT in progress', gate: null
+      },
+      {
+        num: 13, phase: 'm3', title: 'Performance, Documentation & VAPT Remediation',
+        deliverables: ['Performance testing — k6/JMeter load tests: TTFB ≤2s, Start Render ≤2.5s, TTI ≤3s, Full Page Load ≤3s (SLT validation report)', 'Database query optimisation — slow query log analysis, missing index identification, query plan review', 'Auto-verification integration stubs — hook points in document processing pipeline for future AI/ML engine', 'HLD document (final version with all architectural decisions)', 'LLD document per service/module', 'Database Design Document (schema + ER diagrams + indexing strategy + RLS policy)', 'API Specification — OpenAPI 3.1 (auto-generated + hand-annotated)', 'User Guide: Hospital (registration, renewal, profile, CR, payment)', 'User Guide: TPA / Insurer (pending list, review, verification)', 'Administrator Manual: IIB Admin (all admin modules)', 'Operations & Maintenance Manual', 'Deployment Guide + Release Notes', 'DR Runbook + Incident Response Runbook', 'Secrets Rotation Procedure', 'VAPT findings remediation — all Critical + High CVSS findings resolved'],
+        team: 'Tech Lead · Sr. Backend · QA · PM', quality: 'SAST #13 · DAST #11 · Performance SLT pass report · VAPT remediation verified', gate: null
+      },
+      {
+        num: 14, phase: 'm3', title: 'UAT Support, Go-Live & Handover',
+        deliverables: ['UAT support — IIB-led UAT; GS1 India provides defect triage and fix support throughout sprint', 'All P1 defects resolved (mandatory before go-live)', 'All P2 defects resolved (mandatory before go-live)', 'VAPT final report: zero Critical (CVSS ≥9.0) AND zero High (CVSS 7.0–8.9) — go-live gate', 'TestRail ≥95% pass rate confirmed and documented', 'Google Analytics 4 integration verification (page views, registration funnel events)', 'Production environment smoke tests on IIB in-house cloud (all critical paths: login, registration, payment, admin approval)', 'Knowledge Transfer sessions — minimum 3 recorded sessions (architecture, feature walkthrough, ops)', 'Source code handover to IIB Bitbucket (full history, all branches)', 'SBOM (Software Bill of Materials) delivery', 'Deployment artifacts (Docker Compose, scripts) delivery for IIB in-house cloud', 'SAST results package (all 14 sprints) delivery', 'Go-live confirmation + production monitoring dashboard setup', 'M3 sign-off · invoice submission'],
+        team: 'All', quality: 'VAPT Zero Critical/High · TestRail ≥95% · IIB UAT sign-off · Production smoke tests pass', gate: 'M3 — Delivery Gate 🚀 GO-LIVE'
+      },
+    ];
+
+    const GANTT = [
+      { type: 'group', label: '⚙ SETUP & INFRASTRUCTURE' },
+      { label: 'JIRA + Bitbucket + Tool Setup', s: [1], p: 'm1', iib: true },
+      { label: 'CI/CD Pipeline', s: [1, 2], p: 'm1', iib: true },
+      { label: 'DEV Environment (Docker Compose)', s: [1], p: 'm1' },
+      { label: 'QA Environment', s: [2], p: 'm1', iib: true },
+      { label: 'Staging Environment', s: [11], p: 'm3', iib: true },
+      { label: 'SAST/DAST Tool Configuration', s: [1], p: 'm1', iib: true },
+      { type: 'group', label: '🔷 MILESTONE 1 — Foundation & Public Portal (S1–S4)' },
+      { label: 'DB Schema & EF Core Migrations', s: [1, 2], p: 'm1' },
+      { label: 'Auth Service, JWT & RBAC', s: [1], p: 'm1' },
+      { label: 'Public Portal (Home, Guide, FAQ, Contact)', s: [2], p: 'm1' },
+      { label: 'Login Page (all roles)', s: [2], p: 'm1' },
+      { label: 'Forgot Password / Reset Password', s: [2, 3], p: 'm1' },
+      { label: 'User Management (Subscribers)', s: [3], p: 'm1' },
+      { label: 'Notification Center', s: [3, 4], p: 'm1' },
+      { label: 'Audit Logs (SIEM format)', s: [4], p: 'm1' },
+      { label: 'M1 Security Hardening', s: [4], p: 'm1', gate: true },
+      { type: 'group', label: '🔶 MILESTONE 2 — Registration, Renewal & TPA (S5–S10)' },
+      { label: 'Registration Steps 1–4 (Search, OTP, Credentials)', s: [5], p: 'm2' },
+      { label: 'Reg. Form Sections 1–3 (Infra, In-Patient, Medical)', s: [6], p: 'm2' },
+      { label: 'Reg. Form Sections 4–6 (Clinical, Non-Clinical, Quality)', s: [7], p: 'm2' },
+      { label: 'Reg. Form Sections 7–8 + Step 7 TPA Select', s: [8], p: 'm2' },
+      { label: 'Step 8 Documents + Antivirus Scan', s: [8], p: 'm2' },
+      { label: 'Step 9 T&C + DPDPA Consent', s: [9], p: 'm2' },
+      { label: 'Step 10 Success Page', s: [9], p: 'm2' },
+      { label: 'Hospital Profile (10 sub-tabs)', s: [9], p: 'm2' },
+      { label: 'Hospital CR Status View', s: [9], p: 'm2' },
+      { label: 'Renewal Flow (R1, R2, R3)', s: [9], p: 'm2' },
+      { label: 'TPA Portal (List + Review Detail)', s: [10], p: 'm2' },
+      { label: 'Hospital CR Submission Flow', s: [10], p: 'm2' },
+      { label: 'Post-Approval Payment Flow (4 screens)', s: [10], p: 'm2', gate: true },
+      { type: 'group', label: '🟢 MILESTONE 3 — Admin Controls & Go-Live (S11–S14)' },
+      { label: 'Admin: New Registration Approval + Review Detail', s: [11], p: 'm3' },
+      { label: 'Admin: CR Approval + Approval Detail', s: [11], p: 'm3' },
+      { label: 'Admin: Filter Hospital + Payment Status + GLN', s: [11], p: 'm3' },
+      { label: 'Admin: MIS Reports (embedded)', s: [11], p: 'm3' },
+      { label: 'Blacklisting Workflow (Dual Approval)', s: [12], p: 'm3' },
+      { label: 'Admin: Subscribers + Master Management', s: [12], p: 'm3' },
+      { label: 'Admin: Dashboard + Bulk Mailer (if confirmed)', s: [12], p: 'm3' },
+      { label: 'Performance Testing & Optimisation', s: [13], p: 'm3' },
+      { label: 'Full Documentation Package', s: [13, 14], p: 'm3' },
+      { label: 'VAPT Remediation', s: [13, 14], p: 'm3' },
+      { label: 'UAT Testing & Sign-off', s: [14], p: 'm3', iib: true },
+      { label: 'UAT Support + P1/P2 Resolution', s: [14], p: 'm3' },
+      { label: 'KT Sessions + Handover (Code, SBOM, IaC)', s: [14], p: 'm3', gate: true },
+      { type: 'group', label: '🔁 CROSS-CUTTING (Ongoing)' },
+      { label: 'SAST Scan (every sprint)', s: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], p: 'ca' },
+      { label: 'DAST Scan (every 2 sprints)', s: [1, 3, 5, 7, 9, 11, 13], p: 'ca' },
+      { label: 'VAPT Engagement (6 weeks pre-go-live)', s: [11, 12, 13], p: 'm3', iib: true },
+      { label: 'V1 Parallel Maintenance (ring-fenced 1 FTE)', s: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], p: 'ca' },
+    ];
+
+    const DEPS = [
+      { id: 'DEP-001', p: 'bl', item: 'Bitbucket repository + JIRA project + TestRail access for all GS1 India team members', s: 1, own: 'IIB IT' },
+      { id: 'DEP-002', p: 'bl', item: 'Complete field specification document — all 280+ form fields: name, type, length, mandatory/optional, validation rules, dropdown options', s: 1, own: 'IIB Business' },
+      { id: 'DEP-003', p: 'bl', item: 'V1 MySQL schema DDL dump (no PII data) + row counts per table for migration sizing', s: 1, own: 'IIB DBA' },
+      { id: 'DEP-004', p: 'bl', item: 'SAST/DAST tool selection + license procurement confirmed (SonarCloud recommended for .NET + Next.js)', s: 1, own: 'IIB / GS1' },
+      { id: 'DEP-005', p: 'bl', item: 'Signed Data Processing Agreement (DPA) — DPDPA 2023 mandatory before any PII handling in dev environments', s: 1, own: 'IIB Legal' },
+      { id: 'DEP-006', p: 'bl', item: 'Master data seed: complete State/UT list + District list per state + Insurance company list + TPA list (names, codes, contact)', s: 1, own: 'IIB Business' },
+      { id: 'DEP-007', p: 'bl', item: 'IIB in-house cloud environment access — DEV, QA, Staging server provisioning and network access for GS1 India team', s: 1, own: 'IIB Infra' },
+      { id: 'DEP-011', p: 'hi', item: 'Microsoft Fabric / Power BI Embed credentials + sandbox workspace (for DEV integration)', s: 2, own: 'IIB Analytics' },
+      { id: 'DEP-012', p: 'hi', item: 'India Map API credentials + API documentation + sandbox access', s: 2, own: 'IIB IT' },
+      { id: 'DEP-013', p: 'hi', item: 'Logo SVG (all variants) + Favicon set + Government / IRDAI branding guidelines', s: 2, own: 'IIB Design' },
+      { id: 'DEP-014', p: 'hi', item: 'Home page, Registration Guide, FAQ, Contact page content — English', s: 2, own: 'IIB Content' },
+      { id: 'DEP-015', p: 'hi', item: 'Terms & Conditions full legal text — IIB Legal must author; used in Step 9 DPDPA consent', s: 2, own: 'IIB Legal' },
+      { id: 'DEP-016', p: 'hi', item: 'Privacy Policy content — DPDPA 2023 compliant; IIB Legal must author', s: 2, own: 'IIB Legal' },
+      { id: 'DEP-017', p: 'hi', item: 'Email gateway provider + SMTP/API credentials + verified sender domain + FROM address', s: 2, own: 'IIB IT' },
+      { id: 'DEP-018', p: 'hi', item: 'Font license confirmation — is a specific government typeface mandated? Or standard system fonts?', s: 2, own: 'IIB Design' },
+      { id: 'DEP-019', p: 'hi', item: 'Figma design file access (edit access or exported design tokens: colors, typography, spacing, components)', s: 2, own: 'IIB Design' },
+      { id: 'DEP-020', p: 'hi', item: 'Duplicate check algorithm specification: 5 field names, scoring weights per field, 85%/30% threshold behaviour for each score band', s: 5, own: 'IIB Business' },
+      { id: 'DEP-022', p: 'hi', item: 'SMS gateway provider + API credentials + DLT-registered Sender ID (TRAI mandate for Indian SMS)', s: 5, own: 'IIB IT' },
+      { id: 'DEP-023', p: 'hi', item: 'DLT-registered SMS template IDs: OTP, registration confirmation, approval, renewal reminder, blacklist notification', s: 5, own: 'IIB IT' },
+      { id: 'DEP-024', p: 'hi', item: 'Payment gateway vendor selection + PCI scope classification decision (hosted redirect page recommended)', s: 5, own: 'IIB PM' },
+      { id: 'DEP-025', p: 'hi', item: 'Registration fee amount per hospital category + Renewal fee schedule', s: 5, own: 'IIB Business' },
+      { id: 'DEP-026', p: 'hi', item: 'CSV/JSON import field mapping specification — column headers → field mapping for all 280+ fields', s: 5, own: 'IIB Business' },
+      { id: 'DEP-027', p: 'hi', item: 'Excel template for doctor bulk upload — column names, data types, mandatory fields, validation rules', s: 5, own: 'IIB Business' },
+      { id: 'DEP-028', p: 'hi', item: 'Document upload spec: accepted file types per document category, max file size, document expiry validation rules', s: 5, own: 'IIB Business' },
+      { id: 'DEP-029', p: 'hi', item: 'Auto-calculated ratio formulas — exact formulas for all computed fields in Medical/Surgical section', s: 5, own: 'IIB Business' },
+      { id: 'DEP-030', p: 'hi', item: 'Address geo-tagging: pincode database source (India Post API or IIB-provided CSV?) + map provider API key', s: 5, own: 'IIB IT' },
+      { id: 'DEP-031', p: 'md', item: 'Missing Figma screens: Forgot Password (all states) · Step 9 T&C screen/modal · Hospital CR Status View', s: 8, own: 'IIB Design' },
+      { id: 'DEP-032', p: 'md', item: 'CR policy: which profile fields are editable (CR-triggering) vs permanently locked post-registration?', s: 8, own: 'IIB Business' },
+      { id: 'DEP-033', p: 'md', item: 'CR concurrency policy: can hospital submit new CR while previous CR is pending approval?', s: 8, own: 'IIB Business' },
+      { id: 'DEP-034', p: 'md', item: 'TPA verification SLA: how many days before auto-escalation to IIB Admin?', s: 8, own: 'IIB Business' },
+      { id: 'DEP-035', p: 'md', item: 'Renewal eligibility window: how many days before registration expiry does renewal option appear?', s: 8, own: 'IIB Business' },
+      { id: 'DEP-036', p: 'md', item: 'Renewal form: which fields are locked (pre-filled from registration) vs editable in renewal mode?', s: 8, own: 'IIB Business' },
+      { id: 'DEP-037', p: 'md', item: 'Hospital status lifecycle states (complete list): Draft / Pending / Verified / Active / Suspended / Blacklisted / Expired / Renewal Pending', s: 8, own: 'IIB Business' },
+      { id: 'DEP-038', p: 'md', item: 'Missing Figma screens: Blacklisting Proposal · Blacklisting Approval · Payment Flow (4 screens) · User Management module', s: 11, own: 'IIB Design' },
+      { id: 'DEP-039', p: 'md', item: 'Blacklisting rules: who can initiate (TPA / Admin / both)? Both approvers must be IIB Authority? Is hospital appeal supported?', s: 11, own: 'IIB Business' },
+      { id: 'DEP-040', p: 'md', item: 'MIS Reports: IIB to provide embed code or API endpoint for each report panel (report count and names required)', s: 11, own: 'IIB Analytics' },
+      { id: 'DEP-041', p: 'md', item: 'Bulk Mailer: use case, recipient criteria, approval workflow, expected volume — required before Sprint 12 build', s: 11, own: 'IIB Business' },
+      { id: 'DEP-042', p: 'md', item: 'VAPT vendor name + signed engagement letter (vendor must begin work by Sprint 11)', s: 11, own: 'IIB PM' },
+      { id: 'DEP-043', p: 'md', item: 'Google Analytics 4 Property ID + Measurement ID + custom event list (registration funnel events)', s: 11, own: 'IIB IT' },
+      { id: 'DEP-044', p: 'md', item: 'Named UAT approver (only IIB can issue UAT sign-off per SOW) + UAT test schedule', s: 11, own: 'IIB PM' },
+    ];
+
+    const RISKS = [
+      { n: 'R-01', sv: 'cr', risk: '280-field form (S6–S8) causes sprint overrun', impact: 'M2 delivery delay; 25% payment deferred; M3 timeline compressed', mit: 'Dedicated 3-sprint allocation; schema-first before any UI; no context-switching for Sr FE + Sr BE; Zod schema peer-reviewed before coding', own: 'Tech Lead' },
+      { n: 'R-02', sv: 'hi', risk: 'Post-BRD scope change requests arrive mid-development', impact: 'Rework, sprint disruption, possible LD clauses if timeline slips', mit: 'BRD is signed — any new changes go through formal CR process; impact assessed on effort and timeline before acceptance; tracked in JIRA', own: 'PM' },
+      { n: 'R-03', sv: 'hi', risk: 'PCI payment scope unresolved', impact: 'If direct card collection chosen: full PCI-DSS compliance adds 4–6 sprints of scope', mit: 'Escalate to IIB before S5; strongly recommend hosted redirect page to minimise PCI scope; no payment code written until confirmed', own: 'PM + IIB' },
+      { n: 'R-04', sv: 'hi', risk: 'MySQL → PostgreSQL 18 migration coupling risk', impact: 'Migration failures at cutover; V1 data loss; go-live blocked', mit: 'MySQL schema analysis Sprint 1; dual-write window at cutover; row-count + hash reconciliation tests; rollback snapshot prepared', own: 'Sr. Backend' },
+      { n: 'R-05', sv: 'hi', risk: 'Power BI Embed API delayed by IIB', impact: 'Home page KPI dashboard non-functional at M1 delivery', mit: 'Build with mock data interface day 1; swap real API when received; M1 sign-off not blocked on this', own: 'Tech Lead + PM' },
+      { n: 'R-06', sv: 'hi', risk: 'VAPT reveals Critical/High findings in S13–S14', impact: 'Go-live blocked per SOW; M3 payment deferred; LD risk', mit: 'SAST every sprint + DAST every 2 sprints from day 1; OWASP-by-design; VAPT vendor engaged by S11 minimum', own: 'Tech Lead + QA' },
+      { n: 'R-07', sv: 'hi', risk: 'V1 parallel maintenance causes resource contention', impact: 'Key developers pulled from V2; sprint velocity drops', mit: 'Ring-fence 1 dedicated FTE for V1 only; no V2 team member assigned to V1 support', own: 'PM' },
+      { n: 'R-08b', sv: 'md', risk: 'SAST/DAST tool procurement delayed', impact: 'CI pipeline blocked; quality gates cannot be enforced', mit: 'Clarify ownership (IIB or GS1) at kickoff; default to SonarCloud free tier until procured', own: 'PM' },
+      { n: 'R-09b', sv: 'md', risk: 'IIB in-house cloud environment provisioning delayed', impact: 'DEV/QA environments not ready; Sprint 1 server setup blocked', 'mit': 'Confirm IIB cloud readiness at kickoff; GS1 India uses local Docker Compose as fallback until IIB environments are live', own: 'PM + IIB Infra' },
+    ];
+
+    function renderAll() {
+      const val = document.getElementById('startDate').value;
+      const start = new Date(val + 'T00:00:00');
+      const s1 = sprintDates(start, 1), s4 = sprintDates(start, 4), s10 = sprintDates(start, 10), s14 = sprintDates(start, 14);
+
+      document.getElementById('hdr-s1').textContent = fmt(s1.s);
+      document.getElementById('hdr-live').textContent = fmt(s14.e);
+      document.querySelectorAll('.m1-end,.m1-end2').forEach(el => el.textContent = fmt(s4.e));
+      document.querySelectorAll('.m2-end,.m2-end2').forEach(el => el.textContent = fmt(s10.e));
+      document.querySelectorAll('.m3-end,.m3-end2').forEach(el => el.textContent = fmt(s14.e));
+
+      renderGantt(start);
+      renderSprints(start);
+      renderDeps(start);
+      renderRisks();
+    }
+
+    function renderGantt(start) {
+      const cols = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+      const phases = { m1: 'm1h', m2: 'm2h', m3: 'm3h', ca: 'm3h' };
+      let h = '<thead><tr><th style="width:220px;background:#1e293b">Work Stream</th>';
+      cols.forEach(n => {
+        const { s, e } = sprintDates(start, n);
+        const ph = n <= 4 ? 'm1h' : n <= 10 ? 'm2h' : 'm3h';
+        h += `<th class="gh ${ph}">S${n}<br/><span style="font-size:7px;font-weight:400">${s.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}</span></th>`;
+      });
+      h += '</tr></thead><tbody>';
+      GANTT.forEach(row => {
+        if (row.type === 'group') {
+          h += `<tr><td class="gl" colspan="15">${row.label}</td></tr>`;
+        } else {
+          const labelClass = row.iib ? 'glabel glabel-iib' : 'glabel';
+          const labelContent = row.iib
+            ? `${row.label} <span style="background:#92400e;color:#fff;font-size:7px;padding:1px 5px;border-radius:3px;margin-left:4px;font-weight:700;vertical-align:middle">IIB</span>`
+            : row.label;
+          h += `<tr><td class="${labelClass}">${labelContent}</td>`;
+          cols.forEach(n => {
+            const active = row.s && row.s.includes(n);
+            const cls = active ? (row.gate ? 'gt' : row.iib ? 'iib' : row.p === 'ca' ? 'ca' : row.p) : 'empty';
+            h += `<td class="gc ${cls}"></td>`;
+          });
+          h += '</tr>';
+        }
+      });
+      h += '</tbody>';
+      document.getElementById('gantt-table').innerHTML = h;
+    }
+
+    const phaseColors = { m1: '#1d4ed8', m2: '#c2410c', m3: '#15803d' };
+    const teamBadge = t => t.split('·').map(x => {
+      x = x.trim();
+      if (x.includes('Tech') || x.includes('Sr.') || x.includes('Backend Dev')) return `<span class="badge b-be">${x}</span>`;
+      if (x.includes('Frontend')) return `<span class="badge b-fe">${x}</span>`;
+      if (x.includes('QA')) return `<span class="badge b-qa">${x}</span>`;
+      if (x.includes('PM')) return `<span class="badge b-pm">${x}</span>`;
+      if (x === 'All') return `<span class="badge b-all">Full Team</span>`;
+      return `<span class="badge b-be">${x}</span>`;
+    }).join('');
+
+    function renderSprints(start) {
+      let h = '';
+      SPRINTS.forEach(sp => {
+        const { label } = sprintDates(start, sp.num);
+        const ph = sp.phase;
+        const clr = phaseColors[ph] || '#1e293b';
+        const gateRow = sp.gate ? `<tr style="background:#fff7ed"><td colspan="6" style="font-weight:700;color:#92400e;font-size:9px;padding:6px 10px">★ MILESTONE GATE: ${sp.gate}</td></tr>` : '';
+        h += `<tr ${sp.gate ? 'style="background:#fffbeb"' : ''}>
+      <td style="font-weight:700;color:${clr}">S${sp.num}</td>
+      <td class="sprint-date-${sp.num}" style="white-space:nowrap">${label}</td>
+      <td><ul style="list-style:none;padding:0">${sp.deliverables.map(d => `<li style="padding:2px 0;border-bottom:1px dotted #e2e8f0">› ${d}</li>`).join('')}</ul></td>
+      <td>${teamBadge(sp.team)}</td>
+      <td style="font-size:8.5px">${sp.quality}</td>
+      <td>${sp.gate ? `<span class="sb gate">★ Gate</span>` : `<span class="sb ns">Not Started</span>`}</td>
+    </tr>${gateRow}`;
+      });
+      document.getElementById('sprint-tbody').innerHTML = h;
+    }
+
+    const depNeed = { 1: 'Before S1', 2: 'Before S2', 5: 'Before S5', 8: 'Before S8', 11: 'Before S11' };
+    function renderDeps(start) {
+      let h = '';
+      DEPS.forEach((d, i) => {
+        const id = 'DEP-' + String(i + 1).padStart(3, '0');
+        const { s: ds } = sprintDates(start, d.s);
+        const byDate = fmt(addDays(ds, -3));
+        const badge = d.p === 'bl' ? '<span class="pb2 bl">Blocker</span>' : d.p === 'hi' ? '<span class="pb2 hi">High</span>' : '<span class="pb2 md">Medium</span>';
+        h += `<tr><td>${id}</td><td>${badge}</td><td>${d.item}</td><td>${depNeed[d.s] || 'S' + d.s}<br/><span style="font-size:8px;color:#94a3b8">By ${byDate}</span></td><td>⬜ Outstanding</td></tr>`;
+      });
+      document.getElementById('dep-tbody').innerHTML = h;
+    }
+
+    function renderRisks() {
+      let h = '';
+      RISKS.forEach(r => {
+        const badge = r.sv === 'cr' ? '<span class="sv cr">Critical</span>' : r.sv === 'hi' ? '<span class="sv hi">High</span>' : '<span class="sv md">Medium</span>';
+        h += `<tr><td>${r.n}</td><td>${badge}</td><td>${r.risk}</td><td>${r.impact}</td><td>${r.mit}</td><td>${r.own}</td></tr>`;
+      });
+      document.getElementById('risk-tbody').innerHTML = h;
+    }
+
+    renderAll();
+  </script>
+</body>
+
+</html>
